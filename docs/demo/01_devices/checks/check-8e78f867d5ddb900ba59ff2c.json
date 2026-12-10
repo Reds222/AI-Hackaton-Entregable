@@ -1,0 +1,61 @@
+{
+  "run_id": "run-f97ec3de3dfb4d23ad0125782ec54789",
+  "paper_id": "p-2ff2d8c717339d89639e653d",
+  "plan": {
+    "plan_id": "check-8e78f867d5ddb900ba59ff2c",
+    "claim_id": "c-49e792dcaa7606e5a34880f6",
+    "method": "ratio",
+    "scope": "internal_consistency",
+    "input_ids": [
+      "e-00b198c2be628ef9a7c91be2"
+    ],
+    "parameters": {
+      "numerator": 6,
+      "denominator": 10
+    },
+    "assumptions": [
+      "Counts and percent appear in the same syntactic expression",
+      "Compare with conventional rounding at the reported precision"
+    ],
+    "missing": [],
+    "abstention": null,
+    "limitations": [],
+    "published": "60",
+    "tolerance": "0.5",
+    "context": {
+      "unit": "%",
+      "comparison": "We observed 6 out of 10 instruments (60%) responding before the end of the simulated trial."
+    }
+  },
+  "result": {
+    "plan_id": "check-8e78f867d5ddb900ba59ff2c",
+    "state": "executed",
+    "tool": "ratio",
+    "value": "60",
+    "details": {
+      "numerator": 6,
+      "denominator": 10
+    },
+    "reason": null,
+    "elapsed_seconds": 1.0126000233867671e-05,
+    "exit_code": null
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source": "code-c0ecf281afbabb7ac3101304",
+    "prompts": "{\"claims-v1.txt\": \"ef0dd5cc849c021ac70edf9a06a88c6b1349ca8f91048dbc91bf36d108bc075a\", \"consolidate-v1.txt\": \"ae0c8e263e49a892cfd450b22296a1d7ab80af7a0d5dd69c09d3d77013da7d0a\", \"context-v1.txt\": \"c7110c3f9d08968f77f0d1a195ecbb038220622add876fda559b316d68926e1d\", \"plans-v1.txt\": \"55310933f405b3f5e45af8f7306f9959ffea50d9d69d026f7a5751bc3ae27a49\", \"vision-v1.txt\": \"8a4819c2821eeba2b2eff241e7ae5ef0c7bde8932810cbd1cd89b2d1201646ba\"}",
+    "paper-audit": "0.1.0",
+    "pdfplumber": "0.11.9",
+    "pypdfium2": "5.3.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.3.3",
+    "statsmodels": "0.14.5",
+    "pyreadr": "0.5.4",
+    "openpyxl": "3.1.5",
+    "openai": "2.15.0",
+    "lockfile_sha256": "87232d3dc1ecbb92bef33ad53f5943faf45b34bfb534006fe60d63dfc1e0de2f"
+  }
+}

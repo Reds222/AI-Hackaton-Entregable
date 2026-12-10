@@ -1,0 +1,16 @@
+/inputs/
+/outputs/
+/attachments/
+/work/
+/scratch/
+/library-files/
+/shared/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.sqlite*
+*.zip

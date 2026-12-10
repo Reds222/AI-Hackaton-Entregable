@@ -1,0 +1,7 @@
+unit_id,reading,dose,temperature
+a,3,1,0
+b,8,2,1
+c,10,3,1
+d,15,4,2
+e,17,5,2
+f,16,6,1

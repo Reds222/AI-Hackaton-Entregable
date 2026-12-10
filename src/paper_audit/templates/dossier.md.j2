@@ -1,0 +1,80 @@
+# PaperAudit · {{ dossier.manifest.source }}
+
+{{ dossier.summary }}
+
+{% for source in dossier.summary_sources %}
+- `{{ source.evidence_id }}` {{ labels[source.evidence_id] }}
+{% endfor %}
+
+**Estado** {{ dossier.state }} · **Modo** {{ dossier.mode }} · **Ejecución** `{{ dossier.run_id }}`
+
+## Afirmaciones y comprobaciones
+
+{% for finding in dossier.findings %}
+{% set claim = claims[finding.claim_id] %}
+{% set plan = plans[finding.plan_id] %}
+{% set result = results[finding.plan_id] %}
+### {{ loop.index }}. {{ finding.verdict.value }}
+
+> {{ claim.text | replace('\n', '\n> ') }}
+
+{{ finding.scope.value }} · confianza {{ finding.confidence }}{% if finding.abstention %} · {{ cause_labels[finding.abstention.value] }}{% endif %}
+
+{{ finding.reason }}
+{% if claim.parent_id %}
+Subafirmación de `{{ claim.parent_id }}`.
+{% endif %}
+{% if plan.published is not none %}
+Publicado {{ plan.published }} {{ plan.context.get('target_unit', plan.context.get('unit', '')) }} · calculado {{ result.value or '—' }}{% if result.details.get('source_unit') %} {{ result.details.target_unit }} · origen {{ result.details.source_value }} {{ result.details.source_unit }} · factor {{ result.details.conversion_factor }}{% endif %} · media unidad de redondeo {{ plan.tolerance }}.
+{% endif %}
+
+{% for key in finding.evidence_ids %}
+- `{{ key }}` {{ labels[key] }}
+{% endfor %}
+{% for anchor in claim.supporting_sources %}
+- Pasaje consolidado `{{ anchor.evidence_id }}` {{ labels[anchor.evidence_id] }}
+{% endfor %}
+{% else %}
+No se pudieron formular afirmaciones a partir de material legible.
+{% endfor %}
+
+## Inspección de datos y código
+
+{% for f in dossier.manifest.files %}
+- `{{ f.path }}` · {{ f.kind }} · {{ f.state }} · {{ f.data_class }}{% if f.reason %} · {{ f.reason }}{% endif %}
+
+{% endfor %}
+{% for record in ancillary %}
+- `{{ record.plan_id }}` · {{ record.tool }} · {{ record.state }}{% if record.reason %} · {{ record.reason }}{% endif %}{% if record.artifact %} · [registro]({{ record.artifact }}){% endif %}
+
+{% endfor %}
+
+## Diagnóstico y carencias
+
+{% for notice in dossier.limitations %}
+- **{{ cause_labels[notice.cause.value] }}** · {{ notice.detail }}{% for key in notice.evidence_ids %} · `{{ key }}`{% endfor %}
+
+{% endfor %}
+{% for note in dossier.diagnostics %}
+- {{ note }}
+{% endfor %}
+## Preguntas para autores
+
+{% for key, question in dossier.questions %}
+- `{{ key }}` {{ question }}
+{% endfor %}
+## Recomendación
+
+{% if dossier.recommendation %}
+**{{ dossier.recommendation.decision }}** (confianza {{ dossier.recommendation.confidence }}).
+{{ dossier.recommendation.reason }}
+{% else %}
+{{ dossier.recommendation_reason }}
+{% endif %}
+
+## Mediciones
+
+{% if dossier.claim_coverage %}
+{{ dossier.claim_coverage.main_claims }} afirmaciones principales · {{ dossier.claim_coverage.heuristic_candidates }} candidatos heurísticos · {{ dossier.claim_coverage.model_reviewed_fragments }}/{{ dossier.claim_coverage.eligible_fragments }} fragmentos revisados por el modelo · {{ dossier.claim_coverage.scientific_checks_executed | default(0) }} comprobaciones científicas · {{ dossier.claim_coverage.data_profiles_executed | default(0) }} perfiles.
+{% endif %}
+{{ '%.3f' | format(dossier.metrics.wall_seconds) }} s de pared · {{ dossier.metrics.model_calls | length }} llamadas · costo API {{ dossier.metrics.api_cost if dossier.metrics.api_cost is not none else 'desconocido' }} USD.

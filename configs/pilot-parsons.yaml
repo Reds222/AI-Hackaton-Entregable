@@ -1,0 +1,7 @@
+# One extraction attempt, one planning attempt, and one context attempt.
+# The same limit applies to retries. The pilot intentionally reviews only a sample of excerpts.
+mode: offline
+max_model_calls: 3
+model_chunk_chars: 8000
+allow_downloads: false
+execute_code: false

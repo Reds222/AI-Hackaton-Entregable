@@ -1,0 +1,61 @@
+{
+  "run_id": "run-f97ec3de3dfb4d23ad0125782ec54789",
+  "paper_id": "p-2ff2d8c717339d89639e653d",
+  "plan": {
+    "plan_id": "check-b9e763037721b2e2d43e4708",
+    "claim_id": "c-6574e9277bc5428babb8ba34",
+    "method": "ratio",
+    "scope": "internal_consistency",
+    "input_ids": [
+      "e-a788e8fadd90982d6aeb1008"
+    ],
+    "parameters": {
+      "numerator": 2,
+      "denominator": 5
+    },
+    "assumptions": [
+      "Counts and percent appear in the same syntactic expression",
+      "Compare with conventional rounding at the reported precision"
+    ],
+    "missing": [],
+    "abstention": null,
+    "limitations": [],
+    "published": "25",
+    "tolerance": "0.5",
+    "context": {
+      "unit": "%",
+      "comparison": "We observed 2 out of 5 backup instruments (25%) responding in the deliberately inconsistent synthetic statement."
+    }
+  },
+  "result": {
+    "plan_id": "check-b9e763037721b2e2d43e4708",
+    "state": "executed",
+    "tool": "ratio",
+    "value": "40",
+    "details": {
+      "numerator": 2,
+      "denominator": 5
+    },
+    "reason": null,
+    "elapsed_seconds": 5.467999471875373e-06,
+    "exit_code": null
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source": "code-c0ecf281afbabb7ac3101304",
+    "prompts": "{\"claims-v1.txt\": \"ef0dd5cc849c021ac70edf9a06a88c6b1349ca8f91048dbc91bf36d108bc075a\", \"consolidate-v1.txt\": \"ae0c8e263e49a892cfd450b22296a1d7ab80af7a0d5dd69c09d3d77013da7d0a\", \"context-v1.txt\": \"c7110c3f9d08968f77f0d1a195ecbb038220622add876fda559b316d68926e1d\", \"plans-v1.txt\": \"55310933f405b3f5e45af8f7306f9959ffea50d9d69d026f7a5751bc3ae27a49\", \"vision-v1.txt\": \"8a4819c2821eeba2b2eff241e7ae5ef0c7bde8932810cbd1cd89b2d1201646ba\"}",
+    "paper-audit": "0.1.0",
+    "pdfplumber": "0.11.9",
+    "pypdfium2": "5.3.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.3.3",
+    "statsmodels": "0.14.5",
+    "pyreadr": "0.5.4",
+    "openpyxl": "3.1.5",
+    "openai": "2.15.0",
+    "lockfile_sha256": "87232d3dc1ecbb92bef33ad53f5943faf45b34bfb534006fe60d63dfc1e0de2f"
+  }
+}

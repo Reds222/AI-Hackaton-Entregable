@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperAudit · {{ dossier.manifest.source }}</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui;line-height:1.55}
+body{max-width:65rem;padding:1.5rem;margin:auto}
+h1,h2,h3{line-height:1.25}
+article,details{border:1px solid gray;border-radius:.5rem;padding:1rem;margin:1rem 0}
+blockquote{border-left:.2rem solid gray;margin-left:0;padding-left:1rem}
+code{overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.35rem;text-align:left;border-bottom:1px solid gray}
+</style>
+<main>
+<h1>PaperAudit · {{ dossier.manifest.source }}</h1>
+<p>{{ dossier.summary }}</p>
+{% if dossier.summary_sources %}<ul>{% for source in dossier.summary_sources %}<li><a href="#{{ source.evidence_id }}">{{ labels[source.evidence_id] }}</a></li>{% endfor %}</ul>{% endif %}
+<p>{{ dossier.state }} · {{ dossier.mode }} · <code>{{ dossier.run_id }}</code></p>
+<h2>Afirmaciones y comprobaciones</h2>
+{% for finding in dossier.findings %}
+{% set claim = claims[finding.claim_id] %}
+{% set plan = plans[finding.plan_id] %}
+{% set result = results[finding.plan_id] %}
+<article id="{{ claim.claim_id }}">
+<h3>{{ loop.index }}. {{ finding.verdict.value }}</h3>
+<blockquote>{{ claim.text }}</blockquote>
+{% if claim.parent_id %}<a href="#{{ claim.parent_id }}">Afirmación principal</a>{% endif %}
+<p>{{ finding.scope.value }} · confianza {{ finding.confidence }}{% if finding.abstention %} · {{ cause_labels[finding.abstention.value] }}{% endif %}</p>
+<p>{{ finding.reason }}</p>
+{% if result.details.get('source_unit') %}<p>Origen {{ result.details.source_value }} {{ result.details.source_unit }} · Destino {{ result.value }} {{ result.details.target_unit }} · Factor {{ result.details.conversion_factor }}</p>{% endif %}
+{% if plan.published is not none %}
+<table><thead><tr><th>Publicado</th><th>Calculado</th><th>Media unidad de redondeo</th></tr></thead>
+<tbody><tr><td>{{ plan.published }}</td><td>{{ result.value or '—' }}</td><td>{{ plan.tolerance }}</td></tr></tbody></table>
+{% endif %}
+<ul>{% for key in finding.evidence_ids %}<li><a href="#{{ key }}">{{ labels[key] }}</a></li>{% endfor %}{% for anchor in claim.supporting_sources %}<li>Pasaje consolidado <a href="#{{ anchor.evidence_id }}">{{ labels[anchor.evidence_id] }}</a></li>{% endfor %}</ul>
+</article>
+{% else %}<p>No se pudieron formular afirmaciones a partir de material legible.</p>{% endfor %}
+<h2>Inspección de datos y código</h2>
+<ul>{% for f in dossier.manifest.files %}
+<li><code>{{ f.path }}</code> · {{ f.state }} · {{ f.data_class }}{% if f.reason %} · {{ f.reason }}{% endif %}</li>
+{% endfor %}</ul>
+<ul>{% for record in ancillary %}<li>{{ record.tool }} · {{ record.state }}
+{% if record.reason %} · {{ record.reason }}{% endif %}
+{% if record.artifact %} · <a href="{{ record.artifact }}">Registro de ejecución</a>{% endif %}</li>{% endfor %}</ul>
+<h2>Diagnóstico y carencias</h2>
+<ul>{% for notice in dossier.limitations %}<li><strong>{{ cause_labels[notice.cause.value] }}</strong> · {{ notice.detail }}{% for key in notice.evidence_ids %} · <a href="#{{ key }}">{{ labels[key] }}</a>{% endfor %}</li>{% endfor %}{% for note in dossier.diagnostics %}<li>{{ note }}</li>{% endfor %}</ul>
+<h2>Preguntas para autores</h2>
+<ul>{% for key, question in dossier.questions %}<li><a href="#{{ key }}">{{ key }}</a> · {{ question }}</li>{% endfor %}</ul>
+<h2>Recomendación</h2>
+{% if dossier.recommendation %}
+<p><strong>{{ dossier.recommendation.decision }}</strong> · confianza {{ dossier.recommendation.confidence }}</p>
+<p>{{ dossier.recommendation.reason }}</p>
+{% else %}<p>{{ dossier.recommendation_reason }}</p>{% endif %}
+<h2>Mediciones</h2>
+{% if dossier.claim_coverage %}<p>{{ dossier.claim_coverage.main_claims }} afirmaciones principales · {{ dossier.claim_coverage.heuristic_candidates }} candidatos heurísticos · {{ dossier.claim_coverage.model_reviewed_fragments }}/{{ dossier.claim_coverage.eligible_fragments }} fragmentos revisados por el modelo · {{ dossier.claim_coverage.scientific_checks_executed | default(0) }} comprobaciones científicas · {{ dossier.claim_coverage.data_profiles_executed | default(0) }} perfiles.</p>{% endif %}
+<p>{{ '%.3f' | format(dossier.metrics.wall_seconds) }} s de pared · {{ dossier.metrics.model_calls | length }} llamadas · costo API {{ dossier.metrics.api_cost if dossier.metrics.api_cost is not none else 'desconocido' }} USD</p>
+<h2>Registro de evidencias citadas</h2>
+{% for e in cited %}
+<details id="{{ e.evidence_id }}">
+<summary>{{ labels[e.evidence_id] }}</summary>
+<pre style="white-space:pre-wrap">{{ e.content }}</pre>
+<p><code>{{ e.evidence_id }}</code> · {{ e.extraction }} · <code>{{ e.sha256 }}</code></p>
+{% if e.artifact %}<a href="{{ e.artifact }}">Artefacto registrado</a>{% endif %}
+{% for note in e.limitations %}<p>{{ note }}</p>{% endfor %}
+</details>
+{% endfor %}
+</main>

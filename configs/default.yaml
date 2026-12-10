@@ -1,0 +1,16 @@
+mode: offline
+max_file_bytes: 33554432
+max_total_bytes: 536870912
+max_files: 2000
+max_pages: 250
+max_table_rows: 100000
+max_model_calls: 24
+model_chunk_chars: 22000
+ocr: true
+allow_downloads: false
+execute_code: false
+docker_image: null
+r_image: null
+sandbox_seconds: 30
+sandbox_memory: 256m
+pricing: {}
