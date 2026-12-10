@@ -20,6 +20,6 @@ Desde un clon limpio, la demo offline generó 6 dossiers parciales y validó los
 
 En una ejecución temprana, un cálculo válido se perdió del dossier por una discrepancia entre la escritura y lectura del artefacto. Corregimos el contrato y volvimos a ejecutar y validar la demo. Las pruebas locales con Docker pasaron las 46 comprobaciones automatizadas. La evidencia disponible describe cobertura y regresiones concretas. Queda pendiente una evaluación con artículos reales desconocidos.
 
-[Código y README](https://github.com/Reds222/PaperAudit) · [Comandos reproducibles](https://github.com/Reds222/PaperAudit/blob/main/docs/DEMO.md) · [Dossier sintético](https://github.com/Reds222/PaperAudit/blob/main/docs/demo/01_devices/dossier.md) · [Resultados y costos](https://github.com/Reds222/PaperAudit/blob/main/docs/EVALUATION.md) · [Fallo observado](https://github.com/Reds222/PaperAudit/blob/main/docs/FAILURE.md)
+[Código y README](https://github.com/Reds222/AI-Hackaton) · [Comandos reproducibles](https://github.com/Reds222/AI-Hackaton/blob/main/docs/DEMO.md) · [Dossier sintético](https://github.com/Reds222/AI-Hackaton/blob/main/docs/demo/01_devices/dossier.md) · [Resultados y costos](https://github.com/Reds222/AI-Hackaton/blob/main/docs/EVALUATION.md) · [Fallo observado](https://github.com/Reds222/AI-Hackaton/blob/main/docs/FAILURE.md)
 
 **Video de demostración** — pendiente de grabación y publicación.
