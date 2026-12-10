@@ -1,22 +1,19 @@
-# Guion definitivo de PaperAudit
+# Guion de grabación para la entrega
 
-Graba la pantalla y la voz en una toma de unos 105 segundos. Abre de antemano la terminal en el repositorio público, el manuscrito sintético de dispositivos, el HTML local de dispositivos y del caso agrupado, y `metrics.csv`. Ejecuta antes la instalación indicada en la [guía de demo](DEMO.md). Para la toma, elige una carpeta de salida nueva en el comando de revisión.
+Duración orientativa de 1 min 45 s. Graba la pantalla y la voz. Prepara el README público, la terminal de la demo offline, el [resultado del piloto Gemini](GEMINI_VALIDATION.md) y el [dossier sintético](demo/01_devices/dossier.md). Desde Windows, puedes grabar el navegador y la terminal del escritorio remoto de Codex Cloud.
 
-| Tiempo | Pantalla | Narración |
+| Tiempo | Qué mostrar | Qué decir |
 | --- | --- | --- |
-| 0–12 s | README público y carpeta `examples/synthetic` | «PaperAudit convierte una carpeta de artículo en un dossier auditable. Todos los insumos de esta demo son sintéticos». |
-| 12–32 s | Terminal con `review --mode offline`, el código 2 y `validate --input` | «Generamos seis dossiers parciales. El código 2 indica cobertura parcial. La validación relee los insumos y coteja los seis dossiers». |
-| 32–55 s | Dossier de dispositivos, fuente en línea 5 y JSON del cálculo | «El texto informa seis de diez. La herramienta calcula sesenta por ciento. El veredicto Verified corresponde a la consistencia aritmética de esa cifra. Aquí están su fuente y el cálculo ejecutado». |
-| 55–68 s | Línea 9 y segundo artefacto JSON | «Dos de cinco son cuarenta por ciento. El manuscrito sintético informa veinticinco. La discrepancia se introdujo en la muestra y el dossier la marca Contradicted». |
-| 68–85 s | Dossier agrupado y CSV | «Aquí hay identificadores repetidos. El método requiere observaciones independientes. El dossier se abstiene y registra el motivo y su evidencia». |
-| 85–105 s | `metrics.csv` y tabla agregada de evaluación | «Esta demo ejecuta cuatro comprobaciones y registra cero llamadas, cero tokens y cero dólares de API. No tenemos una tarifa para estimar el cómputo. En el corpus real hubo cinco dossiers parciales y una comprobación aritmética. La evaluación científica con OpenAI queda pendiente». |
+| 0–12 s | README y carpeta `examples/synthetic` | «PaperAudit revisa artículos científicos. Cada dossier enlaza una afirmación con su fuente exacta y, cuando hay un cálculo, con el artefacto que lo registró». |
+| 12–32 s | Resultado registrado del piloto con Gemini, HTTP 200 y modelo devuelto | «En un piloto sobre un artículo sintético, Gemini 3.1 Flash-Lite respondió a una solicitud y extrajo dos afirmaciones. PaperAudit cotejó sus citas con el manuscrito. Este piloto se limitó a la extracción». |
+| 32–61 s | Terminal con `review --mode offline`, estado, validación y dossier de dispositivos | «Ahora muestro la demo offline. El código 2 indica que los seis dossiers fueron parciales. El validador cotejó los seis con sus fuentes. En la línea 5 dice seis de diez. El cálculo da sesenta por ciento y el sistema marca Verified para esa proporción». |
+| 61–83 s | Línea 9 y artefacto del 40 %, seguidos del caso agrupado | «En la línea 9, el manuscrito sintético dice veinticinco por ciento para dos de cinco. El cálculo devuelve cuarenta por ciento y el sistema registra la discrepancia. En el caso agrupado, PaperAudit se abstiene porque los identificadores se repiten». |
+| 83–105 s | Tabla de las tres ejecuciones en la evaluación | «La demo offline ejecutó cuatro comprobaciones, con cero llamadas de API y una mediana de revisión de 0,565 segundos. En los cinco artículos del concurso hubo cinco dossiers parciales, una comprobación aritmética y cero reproducciones de análisis originales». |
 
-## Grabación y enlace
+## Antes y después de grabar
 
-1. Amplía el texto de la terminal y oculta notificaciones. Deja visibles solo las ventanas de la demo pública.
-2. Inicia la captura de pantalla y del micrófono. Ejecuta la demo y sigue el guion. Exporta en MP4 y revisa que el audio y los localizadores se lean.
-3. Sube el video con acceso para evaluadores según las reglas de Kaggle. Comprueba el enlace sin iniciar sesión y pégalo en el Writeup.
+- Abre el [manuscrito en la línea 5](../examples/synthetic/01_devices/paper.md#L5), el [artefacto del 60 %](demo/01_devices/checks/check-8e78f867d5ddb900ba59ff2c.json) y el [artefacto del 40 %](demo/01_devices/checks/check-b9e763037721b2e2d43e4708.json). Si el dossier muestra el mismo texto dos veces, señala el alcance `internal_consistency` de la subafirmación aritmética. La afirmación principal tiene alcance `analysis_reproduction` y se abstiene.
+- Si muestras la salida registrada de Gemini, identifícala como el piloto ya ejecutado. Si decides repetirlo en vivo, muestra el modelo, el estado HTTP y las cifras de esa nueva corrida. Para la demo offline, usa el [comando público](DEMO.md).
+- Deja visibles solo la terminal y los archivos sintéticos. Exporta el video, comprueba que se lean los localizadores y que se oiga la voz. Sube el video según las reglas oficiales, comprueba el enlace sin iniciar sesión y pégalo en el [Writeup](KAGGLE_WRITEUP.md).
 
-Para mostrar la integración Gemini, abre el [resultado del piloto](GEMINI_VALIDATION.md) y señala la respuesta HTTP 200 y las dos extracciones cotejadas con el manuscrito sintético. Las comprobaciones aritméticas que se muestran en el guion corresponden a la demo offline.
-
-Estado actual del video: pendiente de grabación y publicación.
+Estado del video para la entrega: pendiente de un enlace confirmado.

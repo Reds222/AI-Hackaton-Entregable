@@ -1,10 +1,12 @@
 # Demo sintética reproducible
 
-Usa Linux o WSL2, con `git` y `uv` instalados. La [lista de entrega](DELIVERY.md) explica cómo clonar de forma aislada la rama limpia mientras se publica el repositorio. Ejecuta desde la raíz del checkout:
+Usa una terminal Linux con `git` y `uv`. Desde Windows puedes usar la terminal del escritorio remoto de Codex Cloud o una distribución WSL2. Clona el repositorio público y abre su carpeta. El resultado de esta demo corresponde al modo offline. [Piloto independiente con Gemini](GEMINI_VALIDATION.md)
 
 ```bash
+git clone https://github.com/Reds222/AI-Hackaton-Entregable.git
+cd AI-Hackaton-Entregable
 uv sync --locked --python 3.12
-out=outputs/hackathon-demo
+out="outputs/hackathon-demo-$(date +%Y%m%d-%H%M%S)"
 review_status=0
 uv run --frozen paper-audit review --mode offline \
   --input examples/synthetic --output "$out" \
@@ -38,11 +40,11 @@ for field in ("wall_seconds", "cpu_seconds", "api_usage", "api_cost", "compute_c
 PY
 ```
 
-La demo registró 7 afirmaciones principales, 2 subafirmaciones, 4 comprobaciones científicas, 4 perfiles y 0 ejecuciones de código de terceros. Los veredictos fueron 3 `Verified`, 1 `Contradicted` deliberado y 5 `Cannot be assessed`. Hubo 0 llamadas a un modelo, 0 tokens y USD 0 de API. El costo monetario de cómputo queda sin estimar. La corrida de referencia desde un clon limpio con Python 3.12.14 consumió 1,272 s de pared y 1,235 s de CPU. Los tiempos varían según la máquina. Con el destino público disponible, también se puede clonar mediante `git clone https://github.com/Reds222/AI-Hackaton-Entregable.git`.
+La demo registró 7 afirmaciones principales, 2 subafirmaciones, 4 comprobaciones científicas, 4 perfiles y 0 ejecuciones de código de terceros. Los veredictos fueron 3 `Verified`, 1 `Contradicted` deliberado y 5 `Cannot be assessed`. Hubo 0 llamadas a un modelo, 0 tokens y USD 0 de API. El costo monetario de cómputo queda sin estimar. Tres corridas de `review` desde un clon público con Python 3.12.14 tuvieron una mediana de pared de 0,565 s y una mediana de CPU de 0,512 s. [Resultados comparados](EVALUATION.md)
 
 ### Qué inspeccionar
 
-- **Consistencia.** En [dispositivos](demo/01_devices/dossier.md), `paper.md` [línea 5](../examples/synthetic/01_devices/paper.md#L5) informa 6 de 10. [El cálculo](demo/01_devices/checks/check-8e78f867d5ddb900ba59ff2c.json) devuelve 60 % y el dossier registra `Verified` para ese porcentaje.
+- **Consistencia.** En [dispositivos](demo/01_devices/dossier.md), `paper.md` [línea 5](../examples/synthetic/01_devices/paper.md#L5) informa 6 de 10. [El cálculo](demo/01_devices/checks/check-8e78f867d5ddb900ba59ff2c.json) devuelve 60 % y el dossier registra `Verified` para esa subafirmación aritmética. La afirmación principal aparece con el mismo texto, alcance `analysis_reproduction` y veredicto `Cannot be assessed`. La diferencia se explica por el alcance de cada comprobación.
 - **Discrepancia deliberada.** La [línea 9](../examples/synthetic/01_devices/paper.md#L9) informa 2 de 5 y 25 %. [El cálculo](demo/01_devices/checks/check-b9e763037721b2e2d43e4708.json) devuelve 40 %. El veredicto sintético es `Contradicted` para esa proporción.
 - **Abstención.** En la carpeta [agrupada](../examples/synthetic/04_grouped/), la cohorte contiene identificadores repetidos y el promedio automático requiere observaciones independientes. El dossier generado cita el [CSV](../examples/synthetic/04_grouped/repeated.csv) y registra `Cannot be assessed`. Un perfil de datos queda identificado como perfil.
 

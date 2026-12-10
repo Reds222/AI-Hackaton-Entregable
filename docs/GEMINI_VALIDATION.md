@@ -10,7 +10,7 @@ Usa tu gestor de secretos para inyectar la clave como `GEMINI_API_KEY` y configu
 
 ```bash
 uv sync --locked --python 3.12
-uv run --frozen paper-audit doctor --config configs/default.yaml
+uv run --frozen paper-audit doctor --config configs/pilot-gemini.yaml
 uv run --frozen pytest -q tests/test_gemini.py tests/test_scientific_regressions.py \
   -k 'gemini or reserved_api_calls'
 ```
@@ -24,17 +24,20 @@ Google publica entrada y salida gratuitas para `gemini-3.1-flash-lite` en Free T
 El piloto usa un solo artículo sintético y una salida nueva. Google indica que el nivel gratuito puede usar datos para mejorar sus productos. [Condiciones](https://ai.google.dev/gemini-api/terms)
 
 ```bash
+out="outputs/pilot-gemini-$(date +%Y%m%d-%H%M%S)"
+review_status=0
 uv run --frozen paper-audit review --mode gemini \
-  --input examples/synthetic/01_devices --output outputs/pilot-gemini-synthetic \
-  --config configs/pilot-gemini.yaml
-uv run --frozen paper-audit validate \
-  --input examples/synthetic/01_devices --output outputs/pilot-gemini-synthetic
+  --input examples/synthetic/01_devices --output "$out" \
+  --config configs/pilot-gemini.yaml || review_status=$?
+test "$review_status" -eq 2 &&
+  uv run --frozen paper-audit validate \
+    --input examples/synthetic/01_devices --output "$out"
 ```
 
-La configuración reserva una llamada para comprobar la extracción en vivo. El código de salida `2` indica un dossier parcial. Las métricas de la demo general corresponden a una ejecución offline independiente.
+La configuración reserva una llamada para comprobar la extracción en vivo. El código de salida `2` indica un dossier parcial. Comprueba en `collection.json` que la llamada tenga HTTP 200 y estado `completed`. El cotejo del dossier puede completarse aunque el proveedor falle. Las comprobaciones científicas de la [demo general](DEMO.md) corresponden a una ejecución offline independiente.
 
 ## Resultado del piloto del 10 de diciembre de 2026
 
 `gemini-2.5-flash-lite` devolvió HTTP 404 en generación. El catálogo respondió HTTP 200. Una segunda corrida de extracción, con `gemini-3.1-flash-lite`, devolvió HTTP 200 y confirmó ese mismo modelo en `modelVersion`.
 
-La corrida exitosa tardó 1,242 s de pared y usó 354 tokens de entrada y 198 de salida. El validador cotejó un dossier parcial contra la fuente original. El modelo seleccionó dos afirmaciones, ancladas en las líneas 5 y 9 del [manuscrito sintético](../examples/synthetic/01_devices/paper.md). El dossier registró dos abstenciones por insumos de reproducción insuficientes y dos por límite de llamadas para validar el contexto. Hubo cero cálculos científicos en esta corrida. El costo quedó sin cuantificar en `metrics.json` porque no se configuró una tarifa.
+La corrida exitosa tardó 1,242 s de pared y usó 354 tokens de entrada y 198 de salida. El validador cotejó un dossier parcial contra la fuente original. El modelo seleccionó dos afirmaciones, ancladas en las líneas 5 y 9 del [manuscrito sintético](../examples/synthetic/01_devices/paper.md). El dossier registró dos abstenciones por insumos de reproducción insuficientes y dos por límite de llamadas para comprobar el contexto. Hubo cero cálculos científicos en esta corrida. El costo quedó sin cuantificar en `metrics.json` porque no se configuró una tarifa. [Comparación con las dos ejecuciones offline](EVALUATION.md)
