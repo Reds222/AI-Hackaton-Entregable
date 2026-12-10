@@ -1,6 +1,6 @@
 # Entrega de PaperAudit en Kaggle
 
-La distribución se prepara para publicar en `Reds222/AI-Hackaton`. Su historial independiente contiene código, documentación, pruebas y la demo sintética. El repositorio histórico requiere acceso privado y conserva el corpus original.
+La distribución se prepara para publicar en `Reds222/AI-Hackaton-Entregable`. Su historial independiente contiene código, documentación, pruebas y la demo sintética. El repositorio histórico requiere acceso privado y conserva el corpus original.
 
 El material de trabajo fija el cierre en el **9 de diciembre de 2026 a las 23:59 de República Dominicana (UTC−4)**, el **10 de diciembre a las 03:59 UTC**. Confirma el plazo y los requisitos en la página oficial de Kaggle.
 

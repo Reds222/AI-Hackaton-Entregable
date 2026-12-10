@@ -38,7 +38,7 @@ for field in ("wall_seconds", "cpu_seconds", "api_usage", "api_cost", "compute_c
 PY
 ```
 
-La demo registró 7 afirmaciones principales, 2 subafirmaciones, 4 comprobaciones científicas, 4 perfiles y 0 ejecuciones de código de terceros. Los veredictos fueron 3 `Verified`, 1 `Contradicted` deliberado y 5 `Cannot be assessed`. Hubo 0 llamadas a un modelo, 0 tokens y USD 0 de API. El costo monetario de cómputo queda sin estimar. La corrida de referencia desde un clon limpio con Python 3.12.14 consumió 1,272 s de pared y 1,235 s de CPU. Los tiempos varían según la máquina. Con el destino público disponible, también se puede clonar mediante `git clone https://github.com/Reds222/AI-Hackaton.git`.
+La demo registró 7 afirmaciones principales, 2 subafirmaciones, 4 comprobaciones científicas, 4 perfiles y 0 ejecuciones de código de terceros. Los veredictos fueron 3 `Verified`, 1 `Contradicted` deliberado y 5 `Cannot be assessed`. Hubo 0 llamadas a un modelo, 0 tokens y USD 0 de API. El costo monetario de cómputo queda sin estimar. La corrida de referencia desde un clon limpio con Python 3.12.14 consumió 1,272 s de pared y 1,235 s de CPU. Los tiempos varían según la máquina. Con el destino público disponible, también se puede clonar mediante `git clone https://github.com/Reds222/AI-Hackaton-Entregable.git`.
 
 ### Qué inspeccionar
 
