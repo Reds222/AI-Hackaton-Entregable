@@ -1,12 +1,13 @@
 # Evaluación para AI Robotix Hackathon 2026
 
-## Tres ejecuciones independientes
+## Ejecuciones independientes
 
 | Ejecución | Dossiers cotejados | Comprobaciones científicas | Uso de API |
 | --- | ---: | ---: | --- |
 | Colección del concurso, offline | 5 de 5, todos parciales | 1 comprobación aritmética | 0 llamadas, 0 tokens, USD 0 |
 | Demo pública con entradas sintéticas, offline | 6 de 6, todos parciales | 4 comprobaciones | 0 llamadas, 0 tokens, USD 0 |
 | Piloto de extracción Gemini, sintético | 1 de 1, parcial | 0 comprobaciones | 1 respuesta, 354 tokens de entrada y 198 de salida |
+| Prueba de extracción y contexto Gemini, sintética | 1 de 1, parcial | 1 comprobación aritmética | 2 de 3 respuestas, 635 tokens de entrada y 299 de salida reportados |
 
 `validate --input` coteja los dossiers con las fuentes y comprueba los artefactos de ejecución. El estado del dossier indica la cobertura de la revisión y el veredicto se limita a la afirmación y al alcance indicados. Una cita localizada y cotejada puede acompañar una abstención científica.
 
@@ -39,9 +40,11 @@ La discrepancia de la demo y el PDF correspondiente al caso fallido reservado so
 
 Tres corridas de la demo offline desde un clon público con Python 3.12.14 tuvieron una mediana de pared de 0,565 s, una mediana de CPU de 0,512 s y un máximo de memoria RSS de 184 MiB. El tiempo de pared de la revisión fue de 0,465 a 1,516 s. Estas mediciones corresponden al comando `review`. La instalación y la validación posterior tienen pasos separados. [Comandos y evidencia trazable](DEMO.md)
 
-## Piloto en vivo con Gemini
+## Pruebas en vivo con Gemini
 
 El servicio devolvió `gemini-3.1-flash-lite` con HTTP 200. El piloto tardó 1,242 s de pared, identificó dos afirmaciones principales con dos subafirmaciones y registró cuatro abstenciones. El presupuesto de una llamada se destinó a la extracción. `metrics.json` registra el costo de API como desconocido por falta de una tarifa configurada. [Procedimiento, citas y límites del piloto](GEMINI_VALIDATION.md)
+
+La prueba con contexto, ejecutada por separado sobre el mismo artículo sintético, obtuvo dos respuestas HTTP 200. Al confirmar el contexto de la línea 5, PaperAudit calculó 6 de 10 como 60 % y registró `Verified` para la consistencia interna. La tercera llamada agotó el tiempo de espera. El dossier cotejado conservó tres abstenciones y la corrida tardó 49,154 s de pared. El costo sigue sin cuantificar. [Comandos y detalle de ambas pruebas](GEMINI_VALIDATION.md)
 
 ## Pruebas automatizadas
 
@@ -53,4 +56,4 @@ El servicio devolvió `gemini-3.1-flash-lite` con HTTP 200. El piloto tardó 1,2
 
 La diferencia en la versión Gemini corresponde a pruebas de contenedor que se ejecutaron localmente con imágenes de Python y R. [CI de la integración](https://github.com/Reds222/AI-Hackaton-Entregable/actions/runs/48460881482)
 
-Quedan pendientes una revisión real con OpenAI, una ejecución científica completa con Gemini y una evaluación con otros artículos reales desconocidos. Los casos sintéticos cubren regresiones concretas. Aún no se ha estimado la exactitud sobre artículos reales.
+Quedan pendientes una revisión real con OpenAI, una evaluación científica con Gemini sobre el corpus y una evaluación con otros artículos reales desconocidos. Los casos sintéticos cubren regresiones concretas. Aún no se ha estimado la exactitud sobre artículos reales.

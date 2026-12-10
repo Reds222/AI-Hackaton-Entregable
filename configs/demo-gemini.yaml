@@ -1,0 +1,6 @@
+# One extraction and up to two context checks for the synthetic devices demo.
+mode: gemini
+max_model_calls: 3
+model_chunk_chars: 8000
+allow_downloads: false
+execute_code: false

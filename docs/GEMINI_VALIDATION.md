@@ -41,3 +41,22 @@ La configuración reserva una llamada para comprobar la extracción en vivo. El 
 `gemini-2.5-flash-lite` devolvió HTTP 404 en generación. El catálogo respondió HTTP 200. Una segunda corrida de extracción, con `gemini-3.1-flash-lite`, devolvió HTTP 200 y confirmó ese mismo modelo en `modelVersion`.
 
 La corrida exitosa tardó 1,242 s de pared y usó 354 tokens de entrada y 198 de salida. El validador cotejó un dossier parcial contra la fuente original. El modelo seleccionó dos afirmaciones, ancladas en las líneas 5 y 9 del [manuscrito sintético](../examples/synthetic/01_devices/paper.md). El dossier registró dos abstenciones por insumos de reproducción insuficientes y dos por límite de llamadas para comprobar el contexto. Hubo cero cálculos científicos en esta corrida. El costo quedó sin cuantificar en `metrics.json` porque no se configuró una tarifa. [Comparación con las dos ejecuciones offline](EVALUATION.md)
+
+## Prueba reproducible de extracción, contexto y cálculo
+
+Desde la raíz del repositorio, con `GEMINI_API_KEY` y `PAPER_AUDIT_MODEL_FAST=gemini-3.1-flash-lite` en el entorno, ejecuta el siguiente bloque. El presupuesto es de tres llamadas y el único insumo es el [manuscrito sintético de dispositivos](../examples/synthetic/01_devices/paper.md).
+
+```bash
+out="outputs/demo-gemini-$(date +%Y%m%d-%H%M%S)"
+review_status=0
+uv run --frozen paper-audit review --mode gemini \
+  --input examples/synthetic/01_devices --output "$out" \
+  --config configs/demo-gemini.yaml || review_status=$?
+test "$review_status" -eq 2 &&
+  uv run --frozen paper-audit validate \
+    --input examples/synthetic/01_devices --output "$out"
+```
+
+La corrida del 10 de diciembre de 2026 recibió dos respuestas HTTP 200 con `gemini-3.1-flash-lite`. La extracción identificó dos afirmaciones. La primera consulta de contexto confirmó que la proporción de la línea 5 se podía comparar. PaperAudit calculó `6 ÷ 10 × 100 = 60 %` y registró `Verified` para la consistencia aritmética de esa cifra. La segunda consulta de contexto agotó los 45 s de espera y dejó la proporción de la línea 9 como `Cannot be assessed` en esta corrida. Las afirmaciones principales se abstuvieron también para el alcance de reproducción.
+
+El validador cotejó un dossier parcial con su fuente. La ejecución produjo 1 comprobación, 1 `Verified` y 3 `Cannot be assessed`. Tardó 49,154 s de pared, incluyendo el tiempo de espera. Las dos respuestas registraron 635 tokens de entrada y 299 de salida. La solicitud que agotó el tiempo quedó sin uso reportado y el costo de API figura como desconocido. En otra corrida, el contenido de las respuestas y la latencia pueden variar. [Demo offline de referencia](DEMO.md)

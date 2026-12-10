@@ -14,6 +14,7 @@ Duración orientativa de 1 min 45 s. Graba la pantalla y la voz. Prepara el READ
 
 - Abre el [manuscrito en la línea 5](../examples/synthetic/01_devices/paper.md#L5), el [artefacto del 60 %](demo/01_devices/checks/check-8e78f867d5ddb900ba59ff2c.json) y el [artefacto del 40 %](demo/01_devices/checks/check-b9e763037721b2e2d43e4708.json). Si el dossier muestra el mismo texto dos veces, señala el alcance `internal_consistency` de la subafirmación aritmética. La afirmación principal tiene alcance `analysis_reproduction` y se abstiene.
 - Si muestras la salida registrada de Gemini, identifícala como el piloto ya ejecutado. Si decides repetirlo en vivo, muestra el modelo, el estado HTTP y las cifras de esa nueva corrida. Para la demo offline, usa el [comando público](DEMO.md).
+- Si muestras la [prueba de extracción y contexto](GEMINI_VALIDATION.md#prueba-reproducible-de-extracción-contexto-y-cálculo), puedes decir «Gemini confirmó el contexto de la línea 5. PaperAudit calculó 6 de 10 como 60 %. La segunda validación de contexto agotó el tiempo y produjo una abstención». Es una corrida distinta del piloto de una sola llamada descrito en el guion.
 - Deja visibles solo la terminal y los archivos sintéticos. Exporta el video, comprueba que se lean los localizadores y que se oiga la voz. Sube el video según las reglas oficiales, comprueba el enlace sin iniciar sesión y pégalo en el [Writeup](KAGGLE_WRITEUP.md).
 
 Estado del video para la entrega: pendiente de un enlace confirmado.
