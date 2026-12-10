@@ -1,10 +1,8 @@
 # Demo sintética reproducible
 
-Desde un checkout nuevo en Linux o WSL2, con `git` y `uv` instalados. El paquete `paperaudit-public.bundle` permite clonar el código antes de publicar el repositorio:
+Usa Linux o WSL2, con `git` y `uv` instalados. La [lista de entrega](DELIVERY.md) explica cómo clonar de forma aislada la rama limpia mientras se publica el repositorio. Ejecuta desde la raíz del checkout:
 
 ```bash
-git clone --branch main paperaudit-public.bundle PaperAudit
-cd PaperAudit
 uv sync --locked --python 3.12
 out=outputs/hackathon-demo
 review_status=0

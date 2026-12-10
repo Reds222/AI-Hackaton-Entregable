@@ -18,15 +18,17 @@ La especificación disponible pide el Writeup, el video y enlaces de publicació
 ## Acciones manuales
 
 1. Abre la invitación oficial en Kaggle y comprueba la hora de cierre, el equipo inscrito y los campos de entrega. Usa la cuenta participante.
-2. Crea un repositorio público y vacío `Reds222/PaperAudit`. Descarga `paperaudit-public.bundle` del borrador de release en el repositorio privado y publica la rama limpia con los comandos siguientes.
+2. Crea un repositorio público y vacío `Reds222/PaperAudit`. Con una sesión Git que tenga acceso al repositorio privado, clona exclusivamente la rama limpia y publica `main` con los comandos siguientes.
 3. Graba la demo sintética con el guion, súbela según las reglas y comprueba que el enlace sea accesible para evaluadores.
 4. Copia el [Writeup](KAGGLE_WRITEUP.md), reemplaza la línea del video por su enlace verificado y pega el texto en Kaggle. Si usas otro nombre de repositorio, actualiza también sus enlaces. Completa los campos del formulario con los enlaces públicos de la tabla.
 5. Usa la vista previa para comprobar los enlaces de código, dossier y video. Pulsa el control de envío final y guarda la URL del Writeup y la confirmación de participación.
 
 ```bash
-git clone --branch main paperaudit-public.bundle PaperAudit
+git clone --single-branch --no-tags --branch paperaudit-public-source \
+  https://github.com/Reds222/AI-Hackaton.git PaperAudit
+git -C PaperAudit branch -m main
 git -C PaperAudit remote set-url origin https://github.com/Reds222/PaperAudit.git
 git -C PaperAudit push -u origin main
 ```
 
-Estado actual: paquete de código preparado. Quedan por publicar el repositorio, el video y el Writeup, y por enviar la participación. El repositorio histórico y los dossiers reales siguen en privado.
+Estado al preparar el paquete: la integración de GitHub rechazó con HTTP 403 la creación del repositorio público. Los archivos y el historial verificados se guardaron en la [rama privada de distribución](https://github.com/Reds222/AI-Hackaton/tree/paperaudit-public-source). Quedan por publicar el repositorio, el video y el Writeup, y por enviar la participación. El historial del corpus y los dossiers reales siguen en privado.
