@@ -9,7 +9,7 @@ El material de trabajo fija el cierre en el **9 de diciembre de 2026 a las 23:59
 | Página oficial y formulario del reto en Kaggle | Abrir desde la invitación oficial. |
 | Código y README | [Inicio del repositorio de distribución](../README.md) |
 | Demostración reproducible y dossier de muestra | [Comandos](DEMO.md) · [Dossier sintético](demo/01_devices/dossier.md) |
-| Integración con Gemini | [Piloto de extracción validado sobre un artículo sintético](GEMINI_VALIDATION.md) |
+| Integración con Gemini | [Resultados y comandos](GEMINI_VALIDATION.md) · [Dossier sintético de la corrida del video](demo/gemini/01_devices/dossier.md) |
 | Video de demostración | Pendiente de grabar y subir. [Guion](DEMO_VIDEO.md) |
 | Writeup publicado | Pendiente de pegar y publicar en Kaggle. [Texto final](KAGGLE_WRITEUP.md) |
 | CI de la integración Gemini | [50 pruebas aprobadas y 3 omitidas](https://github.com/Reds222/AI-Hackaton-Entregable/actions/runs/48460881482). |

@@ -8,6 +8,7 @@
 | Demo pública con entradas sintéticas, offline | 6 de 6, todos parciales | 4 comprobaciones | 0 llamadas, 0 tokens, USD 0 |
 | Piloto de extracción Gemini, sintético | 1 de 1, parcial | 0 comprobaciones | 1 respuesta, 354 tokens de entrada y 198 de salida |
 | Prueba de extracción y contexto Gemini, sintética | 1 de 1, parcial | 1 comprobación aritmética | 2 de 3 respuestas, 635 tokens de entrada y 299 de salida reportados |
+| Corrida del video, Gemini sobre el artículo sintético de dispositivos | 1 de 1, parcial | 1 comprobación aritmética | 3 de 3 respuestas, 912 tokens de entrada y 408 de salida |
 
 `validate --input` coteja los dossiers con las fuentes y comprueba los artefactos de ejecución. El estado del dossier indica la cobertura de la revisión y el veredicto se limita a la afirmación y al alcance indicados. Una cita localizada y cotejada puede acompañar una abstención científica.
 
@@ -44,7 +45,9 @@ Tres corridas de la demo offline desde un clon público con Python 3.12.14 tuvie
 
 El servicio devolvió `gemini-3.1-flash-lite` con HTTP 200. El piloto tardó 1,242 s de pared, identificó dos afirmaciones principales con dos subafirmaciones y registró cuatro abstenciones. El presupuesto de una llamada se destinó a la extracción. `metrics.json` registra el costo de API como desconocido por falta de una tarifa configurada. [Procedimiento, citas y límites del piloto](GEMINI_VALIDATION.md)
 
-La prueba con contexto, ejecutada por separado sobre el mismo artículo sintético, obtuvo dos respuestas HTTP 200. Al confirmar el contexto de la línea 5, PaperAudit calculó 6 de 10 como 60 % y registró `Verified` para la consistencia interna. La tercera llamada agotó el tiempo de espera. El dossier cotejado conservó tres abstenciones y la corrida tardó 49,154 s de pared. El costo sigue sin cuantificar. [Comandos y detalle de ambas pruebas](GEMINI_VALIDATION.md)
+La prueba con contexto, ejecutada por separado sobre el mismo artículo sintético, obtuvo dos respuestas HTTP 200. Al confirmar el contexto de la línea 5, PaperAudit calculó 6 de 10 como 60 % y registró `Verified` para la consistencia interna. La tercera llamada agotó el tiempo de espera. El dossier cotejado conservó tres abstenciones y la corrida tardó 49,154 s de pared. El costo sigue sin cuantificar. [Comandos y detalle de las pruebas](GEMINI_VALIDATION.md)
+
+En la corrida posterior del video, las tres solicitudes obtuvieron HTTP 200 de `gemini-3.1-flash-lite`. La extracción ubicó dos afirmaciones. PaperAudit recalculó el 60 % de la línea 5 y conservó tres abstenciones. En la línea 9 hubo una duda de comparabilidad señalada por el modelo. El tiempo de la revisión de la colección de un artículo fue de 8,686 s de pared y el tiempo del artículo que imprime el dossier fue de 8,616 s. El costo de API y el de cómputo figuran como desconocidos. [Dossier de la corrida del video](demo/gemini/01_devices/dossier.md) · [Artefacto del cálculo](demo/gemini/01_devices/checks/check-8e78f867d5ddb900ba59ff2c.json)
 
 ## Pruebas automatizadas
 
