@@ -8,7 +8,7 @@ Duración orientativa de 1 min 45 s. Graba la pantalla y la voz. Prepara el READ
 | 12–32 s | Resultado registrado del piloto con Gemini, HTTP 200 y modelo devuelto | «En un piloto sobre un artículo sintético, Gemini 3.1 Flash-Lite respondió a una solicitud y extrajo dos afirmaciones. PaperAudit cotejó sus citas con el manuscrito. Este piloto se limitó a la extracción». |
 | 32–61 s | Terminal con `review --mode offline`, estado, validación y dossier de dispositivos | «Ahora muestro la demo offline. El código 2 indica que los seis dossiers fueron parciales. El validador cotejó los seis con sus fuentes. En la línea 5 dice seis de diez. El cálculo da sesenta por ciento y el sistema marca Verified para esa proporción». |
 | 61–83 s | Línea 9 y artefacto del 40 %, seguidos del caso agrupado | «En la línea 9, el manuscrito sintético dice veinticinco por ciento para dos de cinco. El cálculo devuelve cuarenta por ciento y el sistema registra la discrepancia. En el caso agrupado, PaperAudit se abstiene porque los identificadores se repiten». |
-| 83–105 s | Tabla de las tres ejecuciones en la evaluación | «La demo offline ejecutó cuatro comprobaciones, con cero llamadas de API y una mediana de revisión de 0,565 segundos. En los cinco artículos del concurso hubo cinco dossiers parciales, una comprobación aritmética y cero reproducciones de análisis originales». |
+| 83–105 s | Tabla de ejecuciones en la evaluación | «La demo offline ejecutó cuatro comprobaciones, con cero llamadas de API y una mediana de revisión de 0,565 segundos. En los cinco artículos del concurso hubo cinco dossiers parciales, una comprobación aritmética y cero reproducciones de análisis originales». |
 
 ## Antes y después de grabar
 

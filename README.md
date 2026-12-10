@@ -45,11 +45,11 @@ Los resultados quedan en `collection.json`, `metrics.json`, `metrics.csv` y `pap
 
 Sustituye `--input` por una carpeta o ZIP al que tengas derecho de acceso. Conserva fuentes y salidas privadas fuera de Git. `configs/default.yaml` usa el modo local. Los modos `openai` y `gemini` requieren su clave y un modelo compatible en `PAPER_AUDIT_MODEL_FAST` o `PAPER_AUDIT_MODEL_REASONING`. `.env.example` enumera las variables. Usa un gestor de secretos y envía al proveedor solo materiales autorizados para ese tratamiento.
 
-El piloto en vivo con `gemini-3.1-flash-lite` extrajo dos afirmaciones sobre un artículo sintético mediante una llamada. Se cotejó un dossier parcial con la fuente y se registraron cuatro abstenciones. El piloto se limitó a la extracción. [Configuración y resultado del piloto Gemini](docs/GEMINI_VALIDATION.md)
+El piloto en vivo con `gemini-3.1-flash-lite` extrajo dos afirmaciones sobre un artículo sintético mediante una llamada. Se cotejó un dossier parcial con la fuente y se registraron cuatro abstenciones. En otra prueba, Gemini confirmó el contexto y PaperAudit comprobó una proporción. [Configuración y resultados de Gemini](docs/GEMINI_VALIDATION.md)
 
 ## Evaluación y pruebas
 
-En la revisión offline de los cinco artículos del concurso se cotejaron cinco dossiers parciales. Hubo una comprobación de consistencia aritmética, 28 perfiles y ocho abstenciones. Se reprodujeron cero análisis originales. La ejecución tardó 137,945 s, con cero llamadas, cero tokens y USD 0 de API. El costo monetario de cómputo es desconocido. [Comparación de las tres ejecuciones y resultados por artículo](docs/EVALUATION.md)
+En la revisión offline de los cinco artículos del concurso se cotejaron cinco dossiers parciales. Hubo una comprobación de consistencia aritmética, 28 perfiles y ocho abstenciones. Se reprodujeron cero análisis originales. La ejecución tardó 137,945 s, con cero llamadas, cero tokens y USD 0 de API. El costo monetario de cómputo es desconocido. [Comparación de las ejecuciones y resultados por artículo](docs/EVALUATION.md)
 
 ```bash
 uv run --frozen ruff check .
