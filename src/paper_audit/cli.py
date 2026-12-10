@@ -68,7 +68,7 @@ def review(
     input_path: Annotated[Path, typer.Option("--input", exists=True)],
     output: Annotated[Path, typer.Option("--output")],
     config: Config = None,
-    mode: Annotated[str | None, typer.Option(help="offline or openai")] = None,
+    mode: Annotated[str | None, typer.Option(help="offline, openai or gemini")] = None,
     resume: bool = False,
 ):
     """Review a paper or collection and write traceable dossiers."""
@@ -96,6 +96,8 @@ def doctor(config: Config = None):
             {
                 "mode": settings.mode,
                 "openai_key_configured": bool(os.getenv("OPENAI_API_KEY")),
+                "gemini_key_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+                "fast_model_configured": bool(os.getenv("PAPER_AUDIT_MODEL_FAST", "").strip()),
                 "models": names,
                 "tesseract": bool(shutil.which("tesseract")),
                 "ocr_enabled": settings.ocr,

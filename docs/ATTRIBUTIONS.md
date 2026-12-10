@@ -18,6 +18,7 @@ Versiones directas comprobadas en los metadatos instalados o en `uv.lock`. El lo
 | pyreadr | 0.5.4 | AGPL‑3.0‑or‑later |
 | Jinja2 | 3.1.6 | BSD |
 | OpenAI SDK | 2.15.0 | Apache‑2.0 |
+| HTTPX | 0.29.0 | BSD‑3‑Clause |
 | PyYAML | 6.0.3 | MIT |
 | Hatchling | 1.29.0 | MIT |
 | pytest | 9.0.2 | MIT |

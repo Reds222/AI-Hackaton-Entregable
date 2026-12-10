@@ -1,0 +1,6 @@
+# A single extraction request for the synthetic connectivity pilot.
+mode: gemini
+max_model_calls: 1
+model_chunk_chars: 8000
+allow_downloads: false
+execute_code: false

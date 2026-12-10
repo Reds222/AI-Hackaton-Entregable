@@ -154,8 +154,14 @@ def test_distributed_sources_and_changed_wording(tmp_path, review, options, verd
         assert check.details["conversion_factor"] == "1E+2"
 
 
-def test_reserved_api_calls_reach_planning_and_context(tmp_path, review, monkeypatch):
+@pytest.mark.parametrize("mode", ["openai", "gemini"])
+def test_reserved_api_calls_reach_planning_and_context(tmp_path, review, monkeypatch, mode):
+    import json
+
+    import httpx
+
     from paper_audit.contracts import PlanProof
+    from paper_audit.gemini import GeminiProvider
     from paper_audit.provider import Bindings, Candidate, ContextAssessment, Extraction
 
     paper = tmp_path / "prediction-study"
@@ -174,7 +180,12 @@ def test_reserved_api_calls_reach_planning_and_context(tmp_path, review, monkeyp
     config = tmp_path / "budget.yaml"
     config.write_text("max_model_calls: 3\nmodel_chunk_chars: 5000\n")
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-test-key")
-    monkeypatch.setenv("PAPER_AUDIT_MODEL_FAST", "fixture")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
+    monkeypatch.setenv(
+        "PAPER_AUDIT_MODEL_FAST", "gemini-2.5-flash-lite" if mode == "gemini" else "fixture"
+    )
+    for role in ("REASONING", "VISION"):
+        monkeypatch.delenv(f"PAPER_AUDIT_MODEL_{role}", raising=False)
     phases = []
 
     class Provider:
@@ -259,8 +270,55 @@ def test_reserved_api_calls_reach_planning_and_context(tmp_path, review, monkeyp
                 reason="Fixture accepts the documented supplied-score comparison.",
             )
 
+    def mocked_gemini(settings, output):
+        fixtures = Provider(settings, output)
+
+        def respond(request):
+            assert (
+                request.url
+                == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent"
+            )
+            assert request.headers["x-goog-api-key"] == "test-gemini-key"
+            body = json.loads(request.content)
+            assert body["systemInstruction"]["parts"][0]["text"]
+            generation = body["generationConfig"]
+            assert generation["maxOutputTokens"] == 3500
+            assert generation["responseMimeType"] == "application/json"
+            schema = generation["responseJsonSchema"]
+            prompt = {"Extraction": "claims", "Bindings": "plans", "ContextAssessment": "context"}[
+                schema["title"]
+            ]
+            payload = json.loads(body["contents"][0]["parts"][0]["text"])
+            answer = fixtures.ask(prompt, payload, None)
+            return httpx.Response(
+                200,
+                json={
+                    "modelVersion": "gemini-2.5-flash-lite-001",
+                    "responseId": f"fixture-{len(phases)}",
+                    "usageMetadata": {
+                        "promptTokenCount": 5,
+                        "cachedContentTokenCount": 1,
+                        "candidatesTokenCount": 2,
+                        "thoughtsTokenCount": 1,
+                        "totalTokenCount": 8,
+                    },
+                    "candidates": [
+                        {
+                            "finishReason": "STOP",
+                            "content": {"parts": [{"text": answer.model_dump_json()}]},
+                        }
+                    ],
+                },
+            )
+
+        return GeminiProvider(settings, output, transport=httpx.MockTransport(respond))
+
     monkeypatch.setattr("paper_audit.pipeline.OpenAIProvider", Provider)
-    _, _, summary, [dossier] = review(paper, options=("--mode", "openai", "--config", str(config)))
+    monkeypatch.setattr("paper_audit.pipeline.GeminiProvider", mocked_gemini)
+    result, output, summary, [dossier] = review(
+        paper, options=("--mode", mode, "--config", str(config))
+    )
+    assert result.exit_code == 2
     assert len(dossier.claims) == 1
     assert (
         dossier.claim_coverage["model_reviewed_fragments"]
@@ -272,6 +330,16 @@ def test_reserved_api_calls_reach_planning_and_context(tmp_path, review, monkeyp
     assert summary.metrics.api_cost is None
     assert summary.metrics.api_usage["known_input_tokens"] == 15
     assert any(limitation.cause.value == "api_or_budget" for limitation in dossier.limitations)
+    if mode == "gemini":
+        assert summary.metrics.api_usage["known_output_tokens"] == 9
+        assert all(
+            call["returned_model"] == "gemini-2.5-flash-lite-001"
+            for call in dossier.metrics.model_calls
+        )
+        assert all(call["provider"] == "gemini" for call in dossier.metrics.model_calls)
+        traces = list((output / "papers" / dossier.manifest.paper_id / "provider").glob("*.json"))
+        assert len(traces) == 3
+        assert all("test-gemini-key" not in trace.read_text() for trace in traces)
 
 
 def test_supported_measurement_requires_dimensionally_compatible_units(tmp_path):

@@ -45,6 +45,8 @@ Los resultados quedan en `collection.json`, `metrics.json`, `metrics.csv` y `pap
 
 Sustituye `--input` por una carpeta o ZIP al que tengas derecho de acceso. Conserva fuentes y salidas privadas fuera de Git. `configs/default.yaml` usa el modo local. El modo `openai` requiere `OPENAI_API_KEY` y un modelo compatible en `PAPER_AUDIT_MODEL_FAST` o `PAPER_AUDIT_MODEL_REASONING`. Exporta las variables mediante tu gestor de secretos. `.env.example` enumera los nombres y la aplicación lee el entorno del proceso. Activa el modo OpenAI solo con materiales autorizados para ese tratamiento. La validación científica con el proveedor real queda pendiente.
 
+El modo `gemini` usa `GEMINI_API_KEY` y un identificador de modelo Gemini en `PAPER_AUDIT_MODEL_FAST`. [Configuración y piloto](docs/GEMINI_VALIDATION.md)
+
 ## Evaluación y pruebas
 
 En el corpus de cinco artículos se generaron y validaron cinco dossiers parciales. Hubo una comprobación de consistencia interna, 28 perfiles y ocho abstenciones. La ejecución tardó 137,945 s, con cero llamadas, cero tokens y USD 0 de API. El costo monetario de cómputo es desconocido. [Evaluación y límites por artículo](docs/EVALUATION.md)

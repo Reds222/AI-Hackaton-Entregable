@@ -53,12 +53,19 @@ def prompt_versions():
 
 
 def assert_configured(settings):
-    if settings.mode == "openai" and (
-        not os.getenv("OPENAI_API_KEY") or not settings.model_names()["fast"]
+    providers = {"openai": ("OpenAI", "OPENAI_API_KEY"), "gemini": ("Gemini", "GEMINI_API_KEY")}
+    configured = providers.get(settings.mode)
+    if configured is None:
+        return
+    provider, key = configured
+    models = settings.model_names()
+    if not os.getenv(key, "").strip() or not (models["fast"] or "").strip():
+        raise ValueError(f"{provider} mode requires {key} and a configured fast or reasoning model")
+    if settings.mode == "gemini" and any(
+        model and not re.fullmatch(r"gemini-[a-z0-9][a-z0-9.-]*", model)
+        for model in models.values()
     ):
-        raise ValueError(
-            "OpenAI mode requires OPENAI_API_KEY and a configured fast or reasoning model"
-        )
+        raise ValueError("Gemini mode requires Gemini model IDs for the configured roles")
 
 
 class OpenAIProvider:

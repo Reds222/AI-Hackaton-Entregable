@@ -17,4 +17,6 @@ Graba la pantalla y la voz en una toma de unos 105 segundos. Abre de antemano la
 2. Inicia la captura de pantalla y del micrófono. Ejecuta la demo y sigue el guion. Exporta en MP4 y revisa que el audio y los localizadores se lean.
 3. Sube el video con acceso para evaluadores según las reglas de Kaggle. Comprueba el enlace sin iniciar sesión y pégalo en el Writeup.
 
+Para mostrar la integración Gemini, abre el [resultado del piloto](GEMINI_VALIDATION.md) y señala la respuesta HTTP 200 y las dos extracciones cotejadas con el manuscrito sintético. Las comprobaciones aritméticas que se muestran en el guion corresponden a la demo offline.
+
 Estado actual del video: pendiente de grabación y publicación.

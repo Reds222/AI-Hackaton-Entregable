@@ -433,6 +433,7 @@ name = "paper-audit"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "httpx" },
     { name = "jinja2" },
     { name = "numpy" },
     { name = "openai" },
@@ -459,6 +460,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "httpx", specifier = "==0.29.0" },
     { name = "jinja2", specifier = "==3.1.6" },
     { name = "numpy", specifier = "==2.2.6" },
     { name = "openai", specifier = "==2.15.0" },

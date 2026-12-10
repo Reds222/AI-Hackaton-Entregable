@@ -19,7 +19,7 @@ class Price(Contract):
 
 
 class Settings(Contract):
-    mode: Literal["offline", "openai"] = "offline"
+    mode: Literal["offline", "openai", "gemini"] = "offline"
     max_file_bytes: int = Field(default=32 * 1024**2, ge=1)
     max_total_bytes: int = Field(default=512 * 1024**2, ge=1)
     max_files: int = Field(default=2000, ge=1)

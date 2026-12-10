@@ -41,6 +41,7 @@ from .planning import (
     plans_for,
     scientific_sources,
 )
+from .gemini import GeminiProvider
 from .provider import (
     ContextAssessment,
     OpenAIProvider,
@@ -538,9 +539,8 @@ def review_paper(paper, manifest, directory, env, settings, run_id, metrics, ins
 
         with stage(metrics, "public_acquisition"):
             diagnostics.extend(acquire(paper, manifest, evidence, directory, settings))
-    provider = (
-        OpenAIProvider(settings, directory) if settings.mode == "openai" and not inspect else None
-    )
+    provider_type = {"openai": OpenAIProvider, "gemini": GeminiProvider}.get(settings.mode)
+    provider = provider_type(settings, directory) if provider_type and not inspect else None
     with stage(metrics, "planning"):
         claims, plans, heuristic_candidates, claim_coverage = selection(
             settings, provider, manifest, evidence, assets, diagnostics, inspect
